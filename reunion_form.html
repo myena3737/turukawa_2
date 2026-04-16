@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1次会以降 参加確認</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --gold: #b8860b;
+    --gold-light: #f5e9c8;
+    --cream: #fdf8f0;
+    --muted: #8a7d6b;
+    --border: #d4c4a0;
+    --white: #ffffff;
+    --red: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(184,134,11,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(184,134,11,0.04) 0%, transparent 50%);
+  }
+
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* ヘッダー */
+  .header {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1rem;
+  }
+  .header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .header .desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* スケジュール */
+  .schedule {
+    background: var(--gold-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .schedule-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    padding: 4px 0;
+    color: var(--ink);
+  }
+  .schedule-badge {
+    background: var(--gold);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* カード */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .num {
+    width: 24px;
+    height: 24px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Sans JP', sans-serif;
+    flex-shrink: 0;
+  }
+
+  /* フィールド */
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: .04em;
+  }
+  .required {
+    color: var(--red);
+    margin-left: 3px;
+  }
+  input[type="text"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: border-color .15s;
+    -webkit-appearance: none;
+  }
+  input[type="text"]:focus,
+  input[type="tel"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--white);
+  }
+
+  /* ラジオ */
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+    background: var(--cream);
+  }
+  .radio-item:hover { border-color: var(--gold); background: var(--gold-light); }
+  .radio-item input[type="radio"] { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .radio-dot::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .radio-item.selected {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+  .radio-item.selected .radio-dot {
+    border-color: var(--gold);
+  }
+  .radio-item.selected .radio-dot::after { opacity: 1; }
+  .radio-label { font-size: 14px; color: var(--ink); }
+
+  /* 送信ボタン */
+  .btn-wrap { margin-top: 1.5rem; }
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'Noto Sans JP', sans-serif;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  .btn-submit:hover { background: #2d2520; }
+  .btn-submit:active { transform: scale(0.98); }
+
+  /* 完了画面 */
+  .done {
+    display: none;
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+  .done .done-icon {
+    width: 60px; height: 60px;
+    background: var(--gold-light);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .done h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .done p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* 連絡先 */
+  .contact {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+  .contact .contact-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .contact strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <h1>1次会以降 参加確認</h1>
+    <p class="desc">同窓会後の2次会・3次会の参加人数確認です。<br>ご協力よろしくお願いします。</p>
+  </div>
+
+  <div class="schedule">
+    <div class="schedule-title">スケジュール</div>
+    <div class="schedule-row"><span class="schedule-badge">1次会</span>13:30 受付　16:00 終了予定</div>
+    <div class="schedule-row"><span class="schedule-badge">2次会</span>16:30 〜 18:30 終了予定</div>
+    <div class="schedule-row"><span class="schedule-badge">3次会</span>19:00 〜 21:00 終了予定</div>
+  </div>
+
+  <div id="form-area">
+
+    <div class="card">
+      <div class="card-title"><span class="num">1</span>お名前</div>
+      <div class="field">
+        <label>名前<span class="required">*</span></label>
+        <input type="text" id="name" placeholder="例：山田 太郎" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">2</span>2次会</div>
+      <div class="field">
+        <label>参加されますか？<span class="required">*</span></label>
+        <div class="radio-group" id="2ji-group">
+          <label class="radio-item"><input type="radio" name="2ji" value="はい、参加します" /><span class="radio-dot"></span><span class="radio-label">はい、参加します</span></label>
+          <label class="radio-item"><input type="radio" name="2ji" value="参加したい" /><span class="radio-dot"></span><span class="radio-label">参加したい</span></label>
+          <label class="radio-item"><input type="radio" name="2ji" value="いいえ、参加できません" /><span class="radio-dot"></span><span class="radio-label">いいえ、参加できません</span></label>
+          <label class="radio-item"><input type="radio" name="2ji" value="その他" /><span class="radio-dot"></span><span class="radio-label">その他 ※9/24までにお伺いできると幸いです</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>ご本人以外の参加者（人数）</label>
+        <input type="text" id="2ji-extra" placeholder="例：1人" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">3</span>3次会</div>
+      <div class="field">
+        <label>参加されますか？<span class="required">*</span></label>
+        <div class="radio-group" id="3ji-group">
+          <label class="radio-item"><input type="radio" name="3ji" value="はい、参加します" /><span class="radio-dot"></span><span class="radio-label">はい、参加します</span></label>
+          <label class="radio-item"><input type="radio" name="3ji" value="参加したい" /><span class="radio-dot"></span><span class="radio-label">参加したい</span></label>
+          <label class="radio-item"><input type="radio" name="3ji" value="いいえ、参加できません" /><span class="radio-dot"></span><span class="radio-label">いいえ、参加できません</span></label>
+          <label class="radio-item"><input type="radio" name="3ji" value="その他" /><span class="radio-dot"></span><span class="radio-label">その他 ※9/24までにお伺いできると幸いです</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>ご本人以外の参加者（人数）</label>
+        <input type="text" id="3ji-extra" placeholder="例：1人" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">4</span>連絡先</div>
+      <div class="field">
+        <label>携帯番号<span class="required">*</span>（ショートメールにてご連絡します）</label>
+        <input type="tel" id="tel" placeholder="例：090-0000-0000" />
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn-submit" onclick="submit()">送信する</button>
+    </div>
+
+    <div class="contact">
+      <div class="contact-title">幹事連絡先</div>
+      <strong>メール：</strong>tsurunichu19920331@gmail.com<br>
+      <strong>鈴木 実奈：</strong>090-9236-2943<br>
+      <strong>坂上 和善：</strong>090-5411-6888<br>
+      <strong>道又 麻衣：</strong>090-8645-4110<br>
+      <strong>葛岡 裕之：</strong>080-8723-7968<br>
+      <strong>森嵜 浩史：</strong>090-5755-4480
+    </div>
+
+  </div>
+
+  <div class="done" id="done-area">
+    <div class="done-icon">✓</div>
+    <h2>送信が完了しました</h2>
+    <p>ご回答ありがとうございます！<br>幹事よりご連絡させていただきます。</p>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.radio-group').forEach(function(group) {
+  group.querySelectorAll('.radio-item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      group.querySelectorAll('.radio-item').forEach(function(i) { i.classList.remove('selected'); });
+      item.classList.add('selected');
+      item.querySelector('input[type="radio"]').checked = true;
+    });
+  });
+});
+
+function submit() {
+  const name   = document.getElementById('name').value.trim();
+  const ji2    = document.querySelector('input[name="2ji"]:checked');
+  const ji3    = document.querySelector('input[name="3ji"]:checked');
+  const tel    = document.getElementById('tel').value.trim();
+
+  if (!name) { alert('お名前を入力してください。'); return; }
+  if (!ji2)  { alert('2次会の参加可否を選択してください。'); return; }
+  if (!ji3)  { alert('3次会の参加可否を選択してください。'); return; }
+  if (!tel)  { alert('連絡先（携帯番号）を入力してください。'); return; }
+
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('done-area').style.display = 'block';
+}
+</script>
+</body>
+</html>
